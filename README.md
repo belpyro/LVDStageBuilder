@@ -1,238 +1,237 @@
 # LVD Stage Builder
 
-Отдельный мод для KSP 1.12.5: пользователь вручную собирает логические ступени
-и получает массы и параметры двигателей для KSPTOT Launch Vehicle Designer.
-Работает в VAB и SPH. RealFuels поддерживается без обязательной ссылки на его DLL.
+A standalone mod for KSP 1.12.5: manually assemble logical stages and obtain
+masses and engine parameters for KSPTOT Launch Vehicle Designer. Works in the
+VAB and SPH. RealFuels is supported without a mandatory reference to its DLL.
 
-## Использование
+## Usage
 
-1. Перезапустите KSP после установки. Откройте корабль в VAB.
-2. Откройте **LVD Stage Builder** кнопкой **LVD** на панели модов.
-3. Введите название и нажмите **Создать ступень**. Появится постоянный номер.
-4. Откройте меню нужной детали правой кнопкой мыши. Измените **Выбор ступени**
-   на этот номер числовым контролом, похожим на приоритет топлива. Доступны
-   шаги 1 и 10. Ноль означает «не назначено».
-5. Рядом показано имя ступени. Состав и счётчики в основном окне обновляются сразу.
-6. Выберите ступень в окне и нажмите **Рассчитать**.
+1. Restart KSP after installation. Open a craft in the VAB.
+2. Open **LVD Stage Builder** with the **LVD** button on the application launcher.
+3. Enter a name and click **Create stage**. A permanent stage number is assigned.
+4. Open the desired part's right-click menu. Set **Stage selection** to that
+   number using the numeric control, similar to fuel priority. Steps of 1 and
+   10 are available. Zero means unassigned.
+5. The assigned stage name appears next to the control. Membership and counters
+   in the main window update immediately.
+6. Select a stage in the window and click **Calculate**.
 
-Ступень создаётся пустой. Мод не использует игровую колонку staging для назначения
-деталей и не добавляет дочерние детали.
+New stages are empty. The mod does not use KSP's staging column to assign parts
+and does not automatically add child parts.
 
-При включённой настройке **Включать симметричные детали** номер присваивается
-выбранной детали и её фактическим симметричным копиям. При выключенной настройке
-меняется только выбранная деталь. Переключение настройки не меняет уже заданный состав.
-Каждый экземпляр детали учитывается один раз, его параметры читаются отдельно.
+With **Include symmetry counterparts** enabled, the number is assigned to the
+selected part and its actual symmetry counterparts. When disabled, only the
+selected part changes. Toggling the setting does not alter existing assignments.
+Each part instance is counted once and its parameters are read separately.
 
-Для четырёх ускорителей R7 отдельно назначьте в одну ступень бак, двигатель и
-стабилизатор: с включённой симметрией получится 12 деталей.
-Другие компоненты пользователь добавляет самостоятельно.
+For four R7 boosters, separately assign a tank, engine and fin to one stage:
+with symmetry enabled, this gives 12 parts. Add other components manually.
 
-Окно перемещается за заголовок. Чтобы изменить его размер, потяните за нижний
-правый угол; Esc отменяет текущую операцию изменения размера. Размер сохраняется
-при закрытии и повторном открытии окна в текущем редакторе и ограничивается
-границами экрана. Левая панель ступеней и правая панель расчёта прокручиваются
-независимо. Кнопки копирования и экспорта находятся внизу правой панели.
+Drag the title bar to move the window. Drag the bottom-right corner to resize;
+Esc cancels the current resize operation. The size is retained when closing and
+reopening the window in the current editor and is constrained to the screen.
+The left stage panel and right calculation panel scroll independently. Copy and
+export buttons are at the bottom of the right panel.
 
-Номера уникальны в рамках корабля. Переименование их не меняет; удалённые номера
-повторно не используются. При удалении ступени её детали получают 0.
-Начальный диапазон контрола 0–100; он расширяется по мере создания ступеней.
-Несуществующий номер отклоняется с сохранением прежнего назначения.
+Numbers are unique within a craft. Renaming does not change them, and deleted
+numbers are not reused. Deleting a stage assigns its parts to 0. The control
+initially ranges from 0 to 100 and expands as stages are created. A nonexistent
+number is rejected while preserving the previous assignment.
 
-Каталог, следующий номер, настройка симметрии и правила ресурсов сохраняются
-в файле крафта. Метаданные дублируются в модулях всех деталей, поэтому смена
-корневой детали не удаляет каталог. Добавляемая подсборка с чужим каталогом
-не переносит свои номера в текущий корабль автоматически.
+The catalog, next number, symmetry setting and resource rules are saved in the
+craft file. Metadata is duplicated in all part modules, so changing the root
+part does not remove the catalog. Adding a subassembly with a different catalog
+does not automatically import its stage numbers into the current craft.
 
-## Стандартное сохранение и загрузка
+## Standard saving and loading
 
-После настройки ступеней сохраните корабль обычной кнопкой KSP в VAB или SPH
-(либо Ctrl+S). Никакой отдельный файл настроек мода для этого не требуется.
-При загрузке этого корабля через стандартное окно KSP автоматически возвращаются:
+After assigning stages, save the craft using the normal KSP button in the VAB
+or SPH (or Ctrl+S). No separate mod settings file is required. Loading that craft
+through the standard KSP dialog automatically restores:
 
-- названия и постоянные номера ступеней;
-- назначение каждой детали;
-- следующий свободный номер, включая пропуски после удаления;
-- настройка симметрии;
-- правила учёта ресурсов.
+- Stage names and permanent numbers.
+- Each part's assignment.
+- The next free number, including gaps left by deletion.
+- The symmetry setting.
+- Resource accounting rules.
 
-Те же данные записываются в модулях деталей в стандартных сохранениях игры .sfs.
-При восстановлении редакторного снимка Undo/Redo мод заново читает сохранённый
-каталог, а не подменяет его текущей более новой версией.
+The same data is stored in part modules in standard .sfs game saves. When an
+editor Undo/Redo snapshot is restored, the mod rereads its saved catalog instead
+of replacing it with the newer current version.
 
-Изменения нужно сохранить штатной кнопкой корабля. Полученные массы и параметры
-двигателей пересчитываются кнопкой **Рассчитать**, чтобы после загрузки или изменения
-конструкции не показывать устаревшие результаты.
+Save changes with the stock craft save button. Recalculate masses and engine
+parameters with **Calculate** so that loading or modifying a design does not
+leave stale results on screen.
 
-## Быстродействие
+## Performance
 
-Счётчики и группировка деталей кэшируются и обновляются после изменения состава.
-При отрисовке используются готовые строки и поиск по номеру в словаре.
-Группы двигателей вычисляются один раз при расчёте.
+Part counters and grouping are cached and refreshed after membership changes.
+Rendering uses prepared strings and dictionary lookups by stage number. Engine
+groups are computed once per calculation.
 
-Повторяющиеся события изменения конструкции объединяются; обычные изменения
-ресурсов и размеров не запускают повторный поиск модулей, если набор деталей
-не изменился. Резервная проверка состава выполняется раз в секунду без LINQ-списков
-и новых наборов идентификаторов. Массы и характеристики читаются при нажатии
-**Рассчитать**, а не каждый кадр.
+Repeated craft-change events are coalesced. Ordinary resource and dimension
+changes do not trigger another module search if the set of parts is unchanged.
+A fallback membership check runs once per second without LINQ lists or new
+identifier sets. Masses and performance are read when **Calculate** is pressed,
+not every frame.
 
-## Как читать расчёт
+## Reading the calculation
 
-- **Конструкционная сухая масса** — масса только выбранных деталей с текущими
-  поправками модулей; верхние ступени сюда не добавляются.
-- **Сохраняемые ресурсы** — ресурсы, которые в данной модели не расходуются
-  основными двигателями, например запас RCS.
-- **LVD Dry Mass** — конструкционная масса плюс сохраняемые ресурсы.
-- **Начальная масса баков LVD** — текущие расходуемые компоненты; отдельно
-  показана максимальная вместимость, чтобы не путать заправку с объёмом бака.
-- **Полная масса** — сумма предыдущих величин без повторного учёта нагрузки.
+- **Structural dry mass**: only the selected parts, including current module
+  adjustments; upper stages are not added.
+- **Retained resource mass**: resources not consumed by the main engines in
+  this model, such as an RCS reserve.
+- **LVD Dry Mass**: structural mass plus retained resources.
+- **LVD tank initial mass**: currently loaded consumable propellants. Maximum
+  capacity is shown separately to distinguish fill level from tank volume.
+- **Assigned block wet mass**: the sum of the preceding mass components, without
+  counting the payload twice.
 
-Рядом с ресурсом можно переключать правило: **автоматически → компонент топлива
-LVD → сохранять в сухой массе**. Автоматическое правило использует состав
-пропеллентов двигателей, назначенных в эту ступень. Для внешнего питания и
-отдельно моделируемого RCS задавайте правила осознанно.
-Сохраняемые запасы считаются постоянной массой — их расход в полёте этим приближением
-не моделируется.
+The rule beside each resource cycles through **automatic → LVD propellant →
+retained in dry mass**. Automatic mode uses the propellants of engines assigned
+to the stage. Choose rules deliberately for external feeds and separately
+modeled RCS. Retained reserves are treated as constant mass; their in-flight
+consumption is not modeled by this approximation.
 
-Тяга и полный расход одинаковых двигателей суммируются. Isp не складывается.
-Разные характеристики, режимы и смеси остаются отдельными группами.
-Отображаются номинальный Isp и **Isp для LVD**, согласованный с полным массовым
-расходом, включая расход HTP с ignoreForIsp. Таблица давления использует кПа;
-тяга — кН, массы — тонны, расход — кг/с, Isp — секунды.
-Ограничитель тяги уже включён в характеристики и не должен применяться повторно в LVD.
+Thrust and total mass flow are summed for identical engines. Isp is not summed.
+Different performance, modes and mixtures remain separate groups. Both nominal
+Isp and **LVD Isp** are shown; the latter is consistent with total mass flow,
+including HTP flow marked ignoreForIsp. Pressure tables use kPa, thrust uses kN,
+mass uses tonnes, flow uses kg/s and Isp uses seconds. The thrust limiter is
+already included and must not be applied again in LVD.
 
-В отчёте используются текущая конфигурация RealFuels, фактическая заправка
-и актуальные массы процедурных деталей. Part.mass уже содержит поправки
-модулей; мод не прибавляет их второй раз.
-В интерфейсе массы показаны с шестью знаками в тоннах, в экспорте сохраняется
-точность исходного числа. Количество знаков не означает физическую точность модели.
+Reports use the current RealFuels configuration, actual resource fill and current
+procedural-part masses. Part.mass already contains module adjustments; the mod
+does not add them twice. UI masses have six decimal places in tonnes, while
+exports preserve the source number's precision. Decimal places do not indicate
+the physical accuracy of the model.
 
-**Копировать отчёт для LVD** помещает отчёт выбранной ступени в буфер обмена.
-**Экспорт всех ступеней TXT / CSV / JSON** рассчитывает все созданные ступени
-по одному свежему снимку деталей и записывает три общих файла корабля в:
+**Copy LVD report** copies the selected stage's report to the clipboard.
+**Export all stages TXT / CSV / JSON** calculates every created stage from one
+fresh part snapshot and writes three combined craft files to:
 
     GameData/LVDStageBuilder/PluginData/Exports/
 
-Шаблон имени: `%vessel_name%_lvd_%timestamp%`. Отметка времени UTC включает
-миллисекунды. Например, для корабля с несколькими ступенями:
+Filename pattern: `%vessel_name%_lvd_%timestamp%`. The UTC timestamp includes
+milliseconds. For example, a multistage craft produces:
 
     R7-Base Luna-1_lvd_20261130T120000000Z.txt
     R7-Base Luna-1_lvd_20261130T120000000Z.csv
     R7-Base Luna-1_lvd_20261130T120000000Z.json
 
-Количество ступеней не меняет имя файла. TXT содержит отдельные разделы ступеней,
-CSV — одну таблицу с колонками `vessel_name` и `stage_number`, JSON — объект
-корабля с массивом `stages` (версия схемы 2). Номера и названия ступеней сохранены
-внутри каждого формата; одинаковые названия не объединяются. Пустые созданные
-ступени также включаются с предупреждением. Неназначенные детали в расчёт не входят.
+The number of stages does not change the filename. TXT contains separate stage
+sections; CSV is one table with `vessel_name` and `stage_number` columns; JSON is
+a craft object containing a `stages` array (schema version 2). All formats retain
+stage numbers and names; stages with the same name are not merged. Empty created
+stages are included with a warning. Unassigned parts are excluded.
 
-Кириллица и пробелы сохраняются; недопустимые для Windows символы заменяются
-подчёркиванием.
+Cyrillic characters and spaces are preserved; characters invalid in Windows
+filenames are replaced with underscores.
 
-После изменения конструкции расчёт помечается неактуальным.
+Changing the craft marks the calculation as outdated.
 
-## Границы расчёта
+## Calculation limits
 
-Это подготовка исходных данных, а не симулятор запуска. Задержка зажигания,
-набор тяги, аэродинамика, остатки и траектория требуют отдельной калибровки.
-Топливные магистрали и межступенчатое питание автоматически не проверяются:
-объединять в один бак LVD можно только совместимые подключённые запасы.
-Отключённая подача ресурса и отсутствующие компоненты показываются в предупреждениях.
-Неподдерживаемые переменные характеристики двигателя не экспортируются как готовая
-таблица двигателя; массы остаются доступны.
+This prepares input data; it is not a launch simulator. Ignition delay, thrust
+buildup, aerodynamics, residuals and trajectory require separate calibration.
+Fuel lines and interstage feeds are not validated automatically: only compatible,
+connected supplies may be combined into one LVD tank. Disabled resource flow and
+missing propellants are reported as warnings. Unsupported variable engine
+performance is not exported as a ready-to-use engine table; masses remain
+available.
 
-## Сборка и проверка файла R7
+## Building and validating the R7 craft
 
-Нужны Python 3 и Mono с mcs, .NET Framework 4.8 API.
+Requirements: Python 3, Mono with mcs, and the .NET Framework 4.8 API.
 
     python3 build.py --ksp-root "/path/to/KSP" --craft "/path/to/KSP/saves/Training_Game/Ships/VAB/R7-Base Luna-1.craft"
     python3 install.py --ksp-root "/path/to/KSP"
 
-Проверка использует настоящий игровой ConfigNode, исходный файл крафта,
-плотности и конфигурации из установленного ModuleManager.ConfigCache.
-Тестовые назначения описаны явно в tests/Checks.cs и не являются автоматическим
-распределением деталей в моде.
+Validation uses the real game ConfigNode, the original craft file, and resource
+densities/configurations from the installed ModuleManager.ConfigCache. Test
+assignments are explicit in tests/Checks.cs; they are not automatic part
+assignment behavior in the mod.
 
-Проверяются симметрия, перенос между ступенями, баланс массы, HTP, группировка
-двигателей, экспорты и сохранение/повторное чтение тестовой копии крафта.
-Исходный файл проверяется по SHA-256 до и после тестов и не изменяется.
-Тестовая копия и отчёты находятся в dist/test-results/.
+Checks cover symmetry, transfers between stages, mass balance, HTP, engine
+grouping, exports, and saving/rereading a test copy of the craft. The source
+file's SHA-256 is checked before and after the tests; it is not modified.
+The test copy and reports are in dist/test-results/.
 
-Также поддерживается отдельный тестовый профиль сохранённого R-5.craft:
+A separate test profile for a saved R-5.craft is also supported:
 
     python3 build.py --ksp-root "/path/to/KSP" --craft "/path/to/KSP/saves/Training_Game/Ships/VAB/R-5.craft" --test-output dist/test-results/r5
 
-На установленной версии 0.1.1 прошли 215 проверок R-5 с 53 деталями:
-два ускорителя РД-200, центральный РД-103, верхний XLR35, смесь AK20 и
-отдельные запасы азота RCS. Назначения для теста заданы явно; состав в моде
-по-прежнему определяет пользователь.
+On installed version 0.1.1, 215 checks passed for an R-5 with 53 parts: two RD-200
+boosters, an RD-103 core, an XLR35 upper stage, an AK20 mixture and separate RCS
+nitrogen supplies. Assignments are explicit in the test; users still determine
+membership in the mod.
 
-Это проверка файла и сборки API; взаимодействие с меню в работающем VAB
-и полёт не являются частью этого теста.
+This validates the file and API build. Menu interaction in a running VAB and
+flight are not part of this test.
 
-## Текущее состояние проверки
+## Validation history
 
-Версия 0.1.4: общий экспорт всех ступеней по шаблону
-`%vessel_name%_lvd_%timestamp%`. Проверяются общий баланс массы файла R7,
-разделение ступеней с одинаковыми именами, пропуски номеров, пустые ступени,
-экранирование CSV/JSON и безопасные имена файлов.
-Прошли 472 проверки на файле R7-Base Luna-1 и установленной конфигурации игры;
-ключи русской и английской локализаций совпадают (46 ключей).
+Version 0.1.4: combined export of all stages using
+`%vessel_name%_lvd_%timestamp%`. Checks cover the R7 craft's total mass balance,
+separating stages with identical names, gaps in stage numbers, empty stages,
+CSV/JSON escaping and safe filenames. A total of 472 checks passed with the
+R7-Base Luna-1 file and installed game configuration. Russian and English
+localizations have matching keys (46 keys).
 
-Версия 0.1.3: добавлен префикс имени корабля для TXT, CSV и JSON.
-Проверены кириллица, замена недопустимых символов Windows, пустые и длинные имена,
-а также разные корабли с одинаковым номером ступени. Прошли 259 локальных проверок
-модели, сохранения, геометрии и экспорта.
+Version 0.1.3: added the vessel-name prefix to TXT, CSV and JSON. Checks cover
+Cyrillic names, replacing invalid Windows characters, empty and long names,
+and different craft with the same stage number. A total of 259 local model,
+persistence, geometry and export checks passed.
 
-Версия 0.1.2: исправлено обрезание нижней части расчёта. Прежняя фиксированная
-высота скролла не учитывала переносы текста и высоту остальных элементов.
-Из-за этого нижние элементы могли оказаться вне видимой области окна.
-Теперь окно и области панелей имеют явные границы, а скролл занимает доступную высоту.
+Version 0.1.2: fixed clipping at the bottom of the calculation panel. The previous
+fixed scroll height did not account for wrapped text and other elements' height,
+allowing lower elements to fall outside the visible window. The window and panel
+areas now have explicit bounds, and the scroll area fills the available height.
 
-Добавлены надпись LVD на кнопке и изменение размера окна. На версии 0.1.2
-прошли 458 локальных проверок, включая геометрию окна, изменение размеров,
-длинные отчёты, сохранение данных и файл R7. Геометрия проверена для экранов
-от 800×600 до 2560×1440 и разной высоты строки состояния. Эти проверки не являются
-ручным тестом мыши в работающем VAB.
+The LVD label and window resizing were added. Version 0.1.2 passed 458 local
+checks, including window geometry, resizing, long reports, persistence and the
+R7 file. Geometry was checked from 800×600 to 2560×1440 with different status-line
+heights. These checks are not a manual mouse-interaction test in the running VAB.
 
-Версия 0.1.1: прошли 232 проверки модели, сохранения, привязок API, экспорта
-и файла R7-Base Luna-1 с 49 деталями. Проверены 45 совпадающих ключей русской
-и английской локализации.
+Version 0.1.1 passed 232 model, persistence, API binding, export and R7-Base Luna-1
+checks with 49 parts. The 45 Russian and English localization keys were verified
+to match.
 
-Проверены повторное чтение отдельной копии .craft и модулей деталей в отдельной
-копии стандартного .sfs. Для .sfs использован существующий R7-Base Sputnik-3
-из того же сохранения карьеры; исходный R7-Base Luna-1 проверен как .craft.
-Исходный крафт и сохранение игры не изменяются.
+Rereading a separate .craft copy and part modules from a separate standard .sfs
+copy was checked. The .sfs used an existing R7-Base Sputnik-3 from the same career;
+the original R7-Base Luna-1 was checked as a .craft file. The source craft and game
+save are not modified.
 
-Тест кэша: 1000 деталей, 100 ступеней, 10 000 чтений готовых данных —
-одна первоначальная группировка. Это локальная проверка алгоритма, а не замер FPS
-работающей игры.
+Cache test: 1,000 parts, 100 stages and 10,000 reads of prepared data require
+only one initial grouping. This is a local algorithm check, not an FPS
+measurement of the running game.
 
-Локальная проверка при недоступной игре:
+For local checks when the game is unavailable:
 
     python3 build.py --managed "/path/to/KSP/KSP_x64_Data/Managed" --unit-test
 
-После установки необходимо перезапустить KSP для загрузки DLL и применения
-патча ModuleManager. Исходный крафт установщиком не перезаписывается.
+After installation, restart KSP to load the DLL and apply the ModuleManager
+patch. The installer does not overwrite the source craft.
 
-## Пакет релиза и метаданные CKAN
+## Release packages and CKAN metadata
 
-`release.json` задаёт версию 0.1.4, совместимость с KSP 1.12.5, зависимости
-и точный список файлов пакета. После успешной сборки автоматически запускается
-`scripts/package.py`. Результат:
+`release.json` defines version 0.1.4, KSP 1.12.5 compatibility, dependencies
+and the exact list of packaged files. A successful build automatically runs
+`scripts/package.py`. Its outputs are:
 
 - `dist/LVDStageBuilder-0.1.4.zip`
 - `dist/LVDStageBuilder-0.1.4.zip.sha256`
 - `dist/LVDStageBuilder-0.1.4.ckan`
 - `dist/LVDStageBuilder.version`
 
-CKAN устанавливает только каталог `GameData/LVDStageBuilder` из ZIP. В него входят
-собственные DLL, ресурсы, файл версии, README и лицензия MIT. Библиотеки игры
-и сторонних модов, рабочие настройки, сохранения и резервные копии исключены.
-`NetKAN/LVDStageBuilder.netkan` подготовлен для GitHub Releases; наличие этого
-файла само по себе не добавляет мод в общий каталог CKAN. Ссылки метаданных
-рассчитаны на тег `v0.1.4` и станут доступны после публикации релиза.
+CKAN installs only `GameData/LVDStageBuilder` from the ZIP. It contains this mod's DLLs,
+resources, version file, README and MIT license. Game and third-party mod
+libraries, working settings, saves and backups are excluded.
+`NetKAN/LVDStageBuilder.netkan` is prepared for GitHub Releases; its presence alone
+does not add the mod to the public CKAN catalog. Metadata URLs use the
+`v0.1.4` release tag and are available once that release is published.
 
-После изменения `release.json` обновите исходные метаданные перед сборкой:
+After changing `release.json`, synchronize source metadata before building:
 
 ```sh
 python3 scripts/package.py --sync-metadata
@@ -240,29 +239,29 @@ python3 scripts/package.py --sync-metadata
 
 ## CI/CD
 
-`.github/workflows/ci.yml` запускается при push, pull request и вручную.
-Среда — GitHub-hosted Ubuntu 24.04, Python 3.12 и Mono/.NET Framework 4.8.
-Официальные Actions закреплены по проверенным SHA коммитов. Публичные API
-KSP, зависимости модов и схемы CKAN закреплены по SHA-256 в `ci.json`.
-Приватные DLL игры и персональный токен для сборки не требуются.
+`.github/workflows/ci.yml` runs on pushes, pull requests and manual workflow
+runs. It uses GitHub-hosted Ubuntu 24.04, Python 3.12 and Mono/.NET Framework
+4.8 references. Official Actions are pinned to verified commit SHAs. Public KSP
+API archives, mod dependencies and CKAN schemas are pinned by SHA-256 in `ci.json`.
+No private game DLLs or personal access token are required for the build.
 
-Для локального повторения установите Mono (`mcs`, `mono`, `monodis`) и выполните:
+To run the same pipeline locally, install Mono (`mcs`, `mono`, `monodis`) and run:
 
 ```sh
 python3 -m pip install -r requirements-ci.txt
 python3 scripts/ci.py check
 ```
 
-Пайплайн заново создаёт `dist/`, запускает доступные без настоящей игры
-проверки, валидирует метаданные и состав ZIP, записывает `dist/ci-report.json`.
-В отчёте отдельно перечислены интеграционные проверки, требующие настоящих
-KSP/Unity. Артефакт Actions содержит ZIP, SHA-256, `.ckan`, `.version` и отчёт.
+The pipeline recreates `dist/`, runs checks that do not require a live game,
+validates metadata and ZIP contents, and writes `dist/ci-report.json`. The report
+separately lists integration checks that require real KSP/Unity. The Actions
+artifact contains the ZIP, SHA-256 file, `.ckan`, `.version` and report.
 
-Для выпуска обновите версию в `release.json` и атрибутах сборки, выполните
-`python3 scripts/package.py --sync-metadata`, сохраните изменения коммитом
-и отправьте соответствующий тег `vX.Y.Z`. Тег должен точно совпадать с версией
-в манифесте. Публикация разрешена только после успешной сборки по push тега
-в соответствующий репозиторий `belpyro`; PR, форки и ручная проверка не публикуют
-релиз. Сначала создаётся draft, затем проверяются хеши всех загруженных файлов,
-и только после этого релиз становится публичным. Повторный запуск может
-восстановить draft, но не заменяет файлы существующего публичного релиза.
+To release, update `release.json` and assembly versions, synchronize metadata
+with `python3 scripts/package.py --sync-metadata`, commit the changes and push
+a matching `vX.Y.Z` tag. The tag must exactly match the manifest version.
+Publication requires a successful build triggered by a tag push to this mod's
+`belpyro` repository; PRs, forks and manual checks do not publish releases.
+A draft is created first, all uploaded file hashes are checked, and only then
+is the release made public. Retries may repair a draft but never replace files
+in an existing public release.
