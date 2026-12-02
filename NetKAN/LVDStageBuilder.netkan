@@ -1,0 +1,43 @@
+{
+  "name": "LVD Stage Builder",
+  "author": "belpyro",
+  "abstract": "Assign custom logical stages and export measured inputs for KSPTOT Launch Vehicle Designer.",
+  "description": "Assign custom logical stages and export measured inputs for KSPTOT Launch Vehicle Designer. Tested with KSP 1.12.5.",
+  "identifier": "LVDStageBuilder",
+  "license": "MIT",
+  "tags": [
+    "plugin",
+    "editor",
+    "information"
+  ],
+  "ksp_version": "1.12.5",
+  "spec_version": "v1.26",
+  "ksp_version_strict": true,
+  "release_status": "stable",
+  "resources": {
+    "homepage": "https://github.com/belpyro/LVDStageBuilder",
+    "repository": "https://github.com/belpyro/LVDStageBuilder",
+    "bugtracker": "https://github.com/belpyro/LVDStageBuilder/issues"
+  },
+  "install": [
+    {
+      "file": "GameData/LVDStageBuilder",
+      "install_to": "GameData"
+    }
+  ],
+  "depends": [
+    {
+      "name": "ModuleManager"
+    }
+  ],
+  "suggests": [
+    {
+      "name": "RealFuels"
+    }
+  ],
+  "$kref": "#/ckan/github/belpyro/LVDStageBuilder/asset_match/^LVDStageBuilder-[0-9]+\\.[0-9]+\\.[0-9]+\\.zip$",
+  "$vref": "#/ckan/ksp-avc",
+  "x_netkan_github": {
+    "prereleases": false
+  }
+}
